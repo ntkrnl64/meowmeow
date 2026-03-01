@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "meowmeow",
+  "version": "${version}",
+
+  "name": "meowmeow",
+  "description": "",
+  "authors": [],
+  "contact": {},
+
+  "license": "GPL-3.0",
+  "icon": "assets/meowmeow/icon.png",
+
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": ["org.krnl.meowmeow.client.MeowmeowDataGenerator"],
+    "client": ["org.krnl.meowmeow.client.MeowmeowClient"],
+    "main": ["org.krnl.meowmeow.Meowmeow"]
+  },
+
+  "mixins": [
+    "meowmeow.mixins.json"
+    ,{
+      "config": "meowmeow.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
