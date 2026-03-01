@@ -6,7 +6,11 @@
   "name": "meowmeow",
   "description": "",
   "authors": [],
-  "contact": {},
+  "contact": {
+    "homepage": "https://github.com/ntkrnl64/meowmeow",
+    "sources": "https://github.com/ntkrnl64/meowmeow",
+    "issues": "https://github.com/ntkrnl64/meowmeow/issues"
+  },
 
   "license": "GPL-3.0",
   "icon": "assets/meowmeow/icon.png",
@@ -15,7 +19,8 @@
   "entrypoints": {
     "fabric-datagen": ["org.krnl.meowmeow.client.MeowmeowDataGenerator"],
     "client": ["org.krnl.meowmeow.client.MeowmeowClient"],
-    "main": ["org.krnl.meowmeow.Meowmeow"]
+    "main": ["org.krnl.meowmeow.Meowmeow"],
+    "modmenu": ["org.krnl.meowmeow.client.ModMenuIntegration"]
   },
 
   "mixins": [
@@ -30,5 +35,8 @@
     "fabricloader": ">=${loader_version}",
     "fabric": "*",
     "minecraft": "${minecraft_version}"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }

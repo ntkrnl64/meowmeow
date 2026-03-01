@@ -13,26 +13,39 @@ public class MeowmeowClient implements ClientModInitializer {
                 return message;
             }
 
+            MeowmeowConfig config = MeowmeowConfig.getInstance();
+            String skipMarker = config.skipMarker;
+
+            if (skipMarker != null && !skipMarker.isEmpty() && message.endsWith(skipMarker)) {
+                return message.substring(0, message.length() - skipMarker.length());
+            }
+
             if (!message.startsWith("/")) {
-                return appendMeow(message);
+                return appendEnding(message, config);
             }
 
             if (message.startsWith("/say ")) {
                 String content = message.substring(5);
-                return "/say " + appendMeow(content);
+                return "/say " + appendEnding(content, config);
             }
 
             if (message.startsWith("/me ")) {
                 String content = message.substring(4);
-                return "/me " + appendMeow(content);
+                return "/me " + appendEnding(content, config);
             }
 
             return message;
         });
     }
 
-    private static String appendMeow(String message) {
-        if (message.endsWith("喵")) {
+    private static String appendEnding(String message, MeowmeowConfig config) {
+        String ending = config.customEnding;
+
+        if (ending == null || ending.isEmpty()) {
+            return message;
+        }
+
+        if (message.endsWith(ending)) {
             return message;
         }
 
@@ -40,7 +53,7 @@ public class MeowmeowClient implements ClientModInitializer {
             return message;
         }
 
-        String tailSymbols = "。！？!?.,，；;：:()（）[]【】{}《》“”\"'";
+        String tailSymbols = "。！？!?.,，；;：:()（）[]【】{}《》\u201C\u201D\"'";
 
         int end = message.length();
 
@@ -49,12 +62,9 @@ public class MeowmeowClient implements ClientModInitializer {
         }
 
         if (end == message.length()) {
-            return message + "喵";
+            return message + ending;
         }
 
-        return message.substring(0, end)
-                + "喵"
-                + message.substring(end);
+        return message.substring(0, end) + ending + message.substring(end);
     }
-
 }
